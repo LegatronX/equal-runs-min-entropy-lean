@@ -1,5 +1,5 @@
 module
-public import EqualRuns.Finite
+public import EqualRuns.Step
 @[expose] public section
 namespace C22
 
@@ -31,5 +31,4 @@ def cert8 : List Step := [
     A := 16, G := 0x5000a000f0014001f002a00350040, w := 6
     W := 0x4873014462c058b40554a2445cc44a58f3895d44ce48d21348730b4504ce4956135d23583525d851749d3d645c3174a23421c630b40f35055461749d20d4994dc5e239b5a145c5e20c835639b7222586625217221135223e06e229b5a24628a2 }]
 
-theorem check8 : allOK 8 6 cert8 = true := by decide +kernel
 end C22

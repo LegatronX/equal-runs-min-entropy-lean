@@ -135,10 +135,9 @@ def lean_file(p):
                      f"    certs := [{cs}]\n    A := {A}, G := {hex(g)}, w := {w}\n    W := {hex(W)} }}")
         rays = new
     word = "inequality" if len(rows) == 1 else "inequalities"
-    return (f"module\npublic import EqualRuns.Finite\n@[expose] public section\nnamespace C22\n\n"
+    return (f"module\npublic import EqualRuns.Step\n@[expose] public section\nnamespace C22\n\n"
             f"/-- Certificate for the order {p}: {len(rows)} {word}. -/\n"
-            f"def cert{p} : List Step := [\n" + ",\n".join(steps) + "]\n\n"
-            f"theorem check{p} : allOK {p} {b} cert{p} = true := by decide +kernel\nend C22\n")
+            f"def cert{p} : List Step := [\n" + ",\n".join(steps) + "]\n\nend C22\n")
 
 
 if __name__ == "__main__":

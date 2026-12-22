@@ -1,5 +1,5 @@
 module
-public import EqualRuns.Finite
+public import EqualRuns.Step
 @[expose] public section
 namespace C22
 
@@ -21,5 +21,4 @@ def cert5 : List Step := [
     A := 2, G := 0x10002000400060008, w := 2
     W := 0x44561f7b }]
 
-theorem check5 : allOK 5 4 cert5 = true := by decide +kernel
 end C22

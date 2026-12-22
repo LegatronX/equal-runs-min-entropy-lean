@@ -28,7 +28,7 @@ In both statements the length `R` depends only on `p` and `c`. To avoid division
 comparison of the means `cost c (equalRuns R) p (2*R) / (2*R) ≤ cost c y p n / n` is multiplied by
 `2*R*n`.
 
-This file contains only definitions and statements. The proofs are in the directory `EqualRuns`.
+This file contains only definitions and statements. The proofs are in `Solution.lean`.
 -/
 
 @[expose] public section

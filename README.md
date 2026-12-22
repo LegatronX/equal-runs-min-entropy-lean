@@ -20,10 +20,9 @@ The authors proved the conjecture for `p ≤ 5`, with Lean proofs for `p = 3, 4,
 ## Files
 
 - `Challenge.lean` contains only the definitions and the statements (its proofs are deliberately left as `sorry`). It is the file to read to know what is claimed.
-- `EqualRuns/Runs.lean` proves the first theorem.
-- `EqualRuns/Context.lean`, `Cone.lean` and `Finite.lean` prove that a Boolean check implies the second theorem at a given order.
-- `EqualRuns/Cert/` contains one certificate per order, checked by the Lean kernel (`decide +kernel`, no `native_decide`).
-- `Solution.lean` re-exports the proofs, so that [Comparator](https://github.com/leanprover/comparator) can check that they prove exactly the statements of `Challenge.lean`.
+- `Solution.lean` contains the complete proofs of both theorems, with an outline at the top of the file. For the second theorem it proves that a Boolean check suffices at a given order, then evaluates this check in the Lean kernel (`decide +kernel`, no `native_decide`).
+- `EqualRuns/Cert/` contains the numerical data used by these checks, one certificate per order, and `EqualRuns/Step.lean` their format.
+- `comparator.json` lets [Comparator](https://github.com/leanprover/comparator) check that these proofs establish exactly the statements of `Challenge.lean`.
 - `scripts/certificates.py` recreates the certificates. It does not have to be trusted.
 
 ## How the second theorem is checked
@@ -38,8 +37,8 @@ lake env leanchecker Solution EqualRuns # replays all the proofs in the Lean ker
 python3 scripts/certificates.py --check # optional, recreates the certificates (needs numpy)
 ```
 
-The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The build took 20 seconds on a machine with four cores.
+The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The build takes about one minute.
 
-Version 2 of the article describes these proofs in its Section 5, and its archive contains a copy of them. Version 1 cited [commit `7c0666d`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/7c0666da1c9fa42abd6c3caa4048cc10aefe51f0), which contained only two auxiliary lemmas.
+Version 2 of the article describes these proofs in its Section 5, and its archive contains a copy of them, divided into several files. Version 1 cited [commit `7c0666d`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/7c0666da1c9fa42abd6c3caa4048cc10aefe51f0), which contained only two auxiliary lemmas.
 
 The Lean code was written by Claude (Opus 5.6, Anthropic) in a project directed by the author. See `formalization.yaml` for the scope, provenance and use of AI. The code is licensed under Apache 2.0.

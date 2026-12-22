@@ -1,5 +1,5 @@
 module
-public import EqualRuns.Finite
+public import EqualRuns.Step
 @[expose] public section
 namespace C22
 
@@ -16,5 +16,4 @@ def cert3 : List Step := [
     A := 0, G := 0x10002, w := 0
     W := 0x0 }]
 
-theorem check3 : allOK 3 3 cert3 = true := by decide +kernel
 end C22
