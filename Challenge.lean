@@ -4,7 +4,7 @@ module
 # Equal runs and the min-entropy of balanced negative binary autoregressive sources
 
 Author: Christian Rolando (Independent researcher, ORCID: 0009-0008-6423-5366)
-Paper: https://doi.org/10.5281/zenodo.25510756 (version 1)
+Paper: https://doi.org/10.5281/zenodo.25510755 (version 2)
 
 Let `y` be a two-sided periodic binary word. At each position `t` count the indices `1 ≤ i ≤ p` with
 `y (t - i) ≠ y t`, and charge the cost `c m` when this count is `m`. Conjecture 22 of Blanco-Romero

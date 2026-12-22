@@ -2,7 +2,7 @@
 
 Author: **Christian Rolando** (Independent researcher, France, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
 
-Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25510756](https://doi.org/10.5281/zenodo.25510756).
+Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25510755](https://doi.org/10.5281/zenodo.25510755).
 
 ## What is proved
 
@@ -40,6 +40,6 @@ python3 scripts/certificates.py --check # optional, recreates the certificates (
 
 The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The build took 20 seconds on a machine with four cores.
 
-The article cites an earlier version of this repository, [commit `7c0666d`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/7c0666da1c9fa42abd6c3caa4048cc10aefe51f0), which contained only two auxiliary lemmas. The present proofs were written after the article.
+Version 2 of the article describes these proofs in its Section 5, and its archive contains a copy of them. Version 1 cited [commit `7c0666d`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/7c0666da1c9fa42abd6c3caa4048cc10aefe51f0), which contained only two auxiliary lemmas.
 
 The Lean code was written by Claude (Opus 5.6, Anthropic) in a project directed by the author. See `formalization.yaml` for the scope, provenance and use of AI. The code is licensed under Apache 2.0.

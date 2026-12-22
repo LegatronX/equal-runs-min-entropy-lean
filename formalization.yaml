@@ -13,8 +13,8 @@ project:
     nonincreasing convex cost; the logarithmic cost is of this kind, so this gives Conjecture 22 for
     these orders. For every order p and every nonincreasing cost, equal runs are optimal among the
     nonconstant words in which two consecutive runs always have total length at least p. The authors
-    of the conjecture proved it for p ≤ 5, with Lean proofs for p = 3, 4, 5, and it remains open for general p. The finite orders are
-    checked by the Lean kernel from explicit certificates, without native_decide. The development
+    of the conjecture proved it for p ≤ 5, with Lean proofs for p = 3, 4, 5,
+    and it remains open for general p. The finite orders are checked by the Lean kernel from explicit certificates, without native_decide. The development
     uses Lean core only, without Mathlib.
   authors:
     - name: "Christian Rolando"
@@ -33,15 +33,15 @@ classification:
 sources:
   - title: "Equal runs and the min-entropy of balanced negative binary autoregressive sources"
     authors: ["Christian Rolando"]
-    id: "https://doi.org/10.5281/zenodo.25510756"
+    id: "https://doi.org/10.5281/zenodo.25510755"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.25510756"
+    location: "https://doi.org/10.5281/zenodo.25510755"
     relationship: "formalizes"
     note: >-
-      Companion preprint, version 1, not peer reviewed. `equal_runs_optimal` formalizes its Theorem 1.
+      Companion preprint, version 2, not peer reviewed. `equal_runs_optimal` formalizes its Theorem 1.
       `equal_runs_optimal_of_le_14` formalizes its Theorem 2 for the orders 6 to 14 and also covers
-      the orders 2 to 5. The orders 15 to 25 of Theorem 2 are not formalized. The preprint
-      describes an earlier state of this repository, with two auxiliary lemmas only.
+      the orders 2 to 5. The orders 15 to 25 of Theorem 2 are not formalized. Section 5 of the
+      preprint describes these proofs. Version 1 came with two auxiliary lemmas only.
     license: "CC-BY-4.0"
     author_endorsement: "endorsed"
   - title: "On the Min-Entropy Asymptotics of Binary Context Graphs"
