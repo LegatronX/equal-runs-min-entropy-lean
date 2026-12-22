@@ -54,17 +54,16 @@ sources:
       States Conjecture 22, proves it for p ≤ 5 and reports floating-point checks for three values
       of α up to order 24.
     author_endorsement: "not-contacted"
-  - title: "binary-context-min-entropy (Lean proofs and numerical checks)"
-    authors: ["Javier Blanco-Romero", "Florina Almenares Mendoza"]
-    id: "https://github.com/perlab-uc3m/binary-context-min-entropy"
-    type: "other"
-    location: "https://github.com/perlab-uc3m/binary-context-min-entropy"
-    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/perlab-uc3m/binary-context-min-entropy"
+    relationship: "independent"
     note: >-
-      Lean development of the authors of the conjecture, with Mathlib. It contains the reduction of
-      the min-entropy rate to periodic words and the logarithmic cost at the orders 3, 4 and 5. Its
-      map lists Conjecture 22 as not formalized. No code was taken from it.
-    author_endorsement: "not-contacted"
+      Lean development of Javier Blanco-Romero and Florina Almenares Mendoza, the authors of the
+      conjecture, with Mathlib. It formalizes the reduction of the min-entropy rate to periodic
+      words and treats the logarithmic cost at the orders 3, 4 and 5. Its map lists Conjecture 22 as
+      not formalized. The present project proves statements for periodic words only, does not
+      formalize that reduction, and uses none of its code.
 
 status:
   scope: >-

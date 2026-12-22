@@ -28,7 +28,7 @@ The authors proved the conjecture for `p ≤ 5`, with Lean proofs for `p = 3, 4,
 
 ## How the second theorem is checked
 
-At a fixed order the proof uses finitely many linear inequalities between the averages of `max(k-m, 0)`. Each one is proved for all periodic words by a potential on the `2^(p-1)` binary contexts, stored in one large integer. A list of rays with integer certificates then shows that these inequalities suffice: they bound the mean cost of every word by that of the best pair of equal runs, for all convex costs at once.
+At a fixed order the proof uses finitely many linear inequalities between the averages of `max(k-m, 0)`. Each one is proved for all periodic words by a potential on the `2^(p-1)` binary contexts, stored in one large integer. A list of rays with integer certificates then shows that these inequalities suffice: the mean cost of every periodic word is at least that of the best equal-run word, for all nonincreasing convex costs at once. In other words, the best equal-run cost is a lower bound for the mean cost of every periodic word.
 
 ## Build and check
 
