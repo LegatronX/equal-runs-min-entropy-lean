@@ -1,0 +1,40 @@
+name: Lean checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      preflight:
+        description: Run the Palomar verification workflow after the local checks
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build declarations and proofs
+        run: lake build
+      - name: Replay proofs in the Lean kernel
+        run: lake env leanchecker Solution
+  palomar-preflight:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.preflight
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: d066dabad07f4926a9cc6e51c0a69424d3305af0
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

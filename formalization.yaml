@@ -1,0 +1,55 @@
+version: "v0.4"
+project:
+  name: "Two lemmas on disagreement costs"
+  description: >-
+    A nonincreasing discretely convex sequence on a finite interval is
+    its final value plus a nonnegative sum of hinges. A separate local
+    inequality bounds the count reaching a threshold across neighbouring
+    runs by the diagonal count plus a potential difference. These lemmas
+    support comparisons of binary words for a finite memory source.
+  authors:
+    - "Christian Rolando"
+  responsible_maintainers:
+    - "Christian Rolando"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94A17", "05C38"]
+sources:
+  - title: "Equal runs and the min-entropy of balanced negative binary autoregressive sources"
+    authors: ["Christian Rolando"]
+    type: "paper"
+    relationship: "formalizes"
+    note: "Companion manuscript, version 1. Only the local threshold inequality in Theorem 1 and the hinge decomposition in Theorem 2 are formalized."
+    license: "CC-BY-4.0"
+  - title: "On the Min-Entropy Asymptotics of Binary Context Graphs"
+    authors: ["Javier Blanco-Romero", "Florina Almenares Mendoza"]
+    id: "arXiv:2612.24304v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.24304v1"
+    relationship: "background"
+    note: "Conjecture 22 motivates these lemmas."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Two auxiliary lemmas only. Intentional statement holes in Challenge only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: "Codex wrote and checked the Lean proofs. Claude suggested the exchange approach after Antigravity's computational work."
+  notes: "The author chose the project and controls release."
+fidelity:
+  divergences: "The additive hypotheses are explicit. The bridge to binary words and the computational result are informal."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (GPT-6)"]
+  notes: "AI review of supporting arguments only. No human peer review claimed."
+alignment:
+  namespace: "C22"
+  statements:
+    - {source: "README, Hinge decomposition", lean: "C22.decomposition", module: "Challenge", status: "proved"}
+    - {source: "README, Threshold inequality", lean: "C22.threshold", module: "Challenge", status: "proved"}
