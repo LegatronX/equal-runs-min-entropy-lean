@@ -1,1 +1,14 @@
-{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["C22.decomposition","C22.threshold"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C22.equal_runs_optimal",
+    "C22.equal_runs_optimal_of_le_14"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,6 +1,12 @@
-name = "Runs"
+name = "EqualRuns"
+version = "0.2.0"
 defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "EqualRuns"
+
 [[lean_lib]]
 name = "Challenge"
+
 [[lean_lib]]
 name = "Solution"

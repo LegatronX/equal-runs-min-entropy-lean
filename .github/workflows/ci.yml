@@ -25,7 +25,7 @@ jobs:
       - name: Build declarations and proofs
         run: lake build
       - name: Replay proofs in the Lean kernel
-        run: lake env leanchecker Solution
+        run: lake env leanchecker Solution EqualRuns
   palomar-preflight:
     needs: build
     if: github.event_name == 'workflow_dispatch' && inputs.preflight
