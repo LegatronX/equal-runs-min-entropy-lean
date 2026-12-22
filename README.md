@@ -1,48 +1,45 @@
-# Two lemmas on disagreement costs
+# Equal runs and the min-entropy of balanced negative binary autoregressive sources
 
-Christian Rolando, Independent researcher, France · [ORCID 0009-0008-6423-5366](https://orcid.org/0009-0008-6423-5366)
+Author: **Christian Rolando** (Independent researcher, France, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
 
-This Lean 4 project accompanies *Equal runs and the min-entropy of balanced
-negative binary autoregressive sources*. The question comes from
-[Conjecture 22 of Blanco-Romero and Almenares Mendoza](https://arxiv.org/abs/2612.24304v1).
+Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25510756](https://doi.org/10.5281/zenodo.25510756).
 
-The formalization covers two steps of the argument. The passage to periodic
-words, the logarithmic application and the computer-assisted check for
-orders 6 through 25 are outside its scope. The unrestricted conjecture
-for all orders remains open in this work.
+## What is proved
 
-## Hinge decomposition
+Take a periodic binary word. At each position count the disagreements with the preceding `p` bits, and charge a cost `c m` when the count is `m`. [Conjecture 22 of Blanco-Romero and Almenares Mendoza](https://arxiv.org/abs/2612.24304v1) says that for the cost `-log₂((1-α)/2 + αm/p)`, `0 < α < 1`, the smallest mean cost is attained by two alternating runs of equal length `R`, with `p/2 < R ≤ p`. This minimum is the min-entropy rate of their source of order `p`. The cost is nonincreasing and convex in `m`.
 
-For a binary source with memory p the number m of disagreements lies
-between 0 and p. A nonincreasing discretely convex cost on this interval is
-its terminal value plus a sum of nonnegative multiples of max(k−m,0).
-`C22.decomposition` proves this by induction using repeated addition
-(`copies`) and explicit additive and order assumptions. The successive
-drops telescope.
+| Statement | Lean theorem (namespace `C22`) |
+| --- | --- |
+| Every order `p`, every nonincreasing cost, nonconstant words in which two consecutive runs always have total length at least `p` | `equal_runs_optimal` |
+| Orders `2 ≤ p ≤ 14`, every nonincreasing convex cost, all periodic words | `equal_runs_optimal_of_le_14` |
 
-## Threshold inequality
+The costs take values in any linearly ordered field. The second theorem gives Conjecture 22 for these orders once the logarithmic cost is known to be nonincreasing and convex. That elementary fact and the passage from the min-entropy rate to periodic words are in the papers, not in Lean.
 
-Consider a run of length b preceded by one of length a. Suppose that the
-two runs immediately before b cover the memory. At a threshold k between
-1 and p, write L = p−k+1. The number of positions in b reaching k
-disagreements equals min(b,L) if a ≥ k and zero otherwise.
-`C22.threshold` bounds this quantity by the corresponding count for b = a
-plus the difference of a potential. The potential terms cancel when
-summed around a period.
+The authors of the conjecture proved it for `p ≤ 5`. The paper checks the orders 6 to 25 with programs outside Lean; the orders 15 to 25 are not covered here. The conjecture remains open for general `p`.
 
-## Verification
+## Files
 
-With Lean 4.37.1 and Lake, run
+- `Challenge.lean` contains only the definitions and the statements (its proofs are deliberately left as `sorry`). It is the file to read to know what is claimed.
+- `EqualRuns/Runs.lean` proves the first theorem.
+- `EqualRuns/Context.lean`, `Cone.lean` and `Finite.lean` prove that a Boolean check implies the second theorem at a given order.
+- `EqualRuns/Cert/` contains one certificate per order, checked by the Lean kernel (`decide +kernel`, no `native_decide`).
+- `Solution.lean` re-exports the proofs, so that [Comparator](https://github.com/leanprover/comparator) can check that they prove exactly the statements of `Challenge.lean`.
+- `scripts/certificates.py` recreates the certificates. It does not have to be trusted.
+
+## How the second theorem is checked
+
+At a fixed order the proof uses finitely many linear inequalities between the averages of `max(k-m, 0)`. Each one is proved for all periodic words by a potential on the `2^(p-1)` binary contexts, stored in one large integer. A list of rays with integer certificates then shows that these inequalities suffice: they bound the mean cost of every word by that of the best pair of equal runs, for all convex costs at once.
+
+## Build and check
 
 ```sh
-lake build
-lake env leanchecker Solution
+lake build                              # compiles statements and proofs, prints the axioms used
+lake env leanchecker Solution EqualRuns # replays all the proofs in the Lean kernel
+python3 scripts/certificates.py --check # optional, recreates the certificates (needs numpy)
 ```
 
-No Mathlib dependency is needed. `Challenge.lean` gives the statements
-with two deliberate placeholders for Comparator. `Solution.lean` proves
-both statements without placeholders and reports their axioms.
-The expected axioms are `propext`, `Quot.sound` and `Classical.choice`.
+The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The build took 20 seconds on a machine with four cores.
 
-The code is licensed under Apache 2.0. See `formalization.yaml` for the
-scope, provenance and use of AI.
+The article cites an earlier version of this repository, [commit `7c0666d`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/7c0666da1c9fa42abd6c3caa4048cc10aefe51f0), which contained only two auxiliary lemmas. The present proofs were written after the article.
+
+The Lean code was written by Claude (Opus 5.6, Anthropic) in a project directed by the author. See `formalization.yaml` for the scope, provenance and use of AI. The code is licensed under Apache 2.0.

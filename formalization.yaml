@@ -1,55 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  name: "Two lemmas on disagreement costs"
+  name: "Equal runs and the min-entropy of balanced negative binary autoregressive sources"
   description: >-
-    A nonincreasing discretely convex sequence on a finite interval is
-    its final value plus a nonnegative sum of hinges. A separate local
-    inequality bounds the count reaching a threshold across neighbouring
-    runs by the diagonal count plus a potential difference. These lemmas
-    support comparisons of binary words for a finite memory source.
+    At each position of a periodic binary word, count the disagreements with the preceding p bits and
+    charge a cost depending on this count. Conjecture 22 of Blanco-Romero and Almenares Mendoza
+    (arXiv:2612.24304v1) says that, for the logarithmic cost of the balanced negative binary
+    autoregressive source of order p, the smallest mean cost, which is the min-entropy rate of the
+    source, is attained by two alternating runs of equal length R with p/2 < R ≤ p. We prove two
+    statements. For the orders 2 ≤ p ≤ 14, equal runs are optimal among all periodic words, for every
+    nonincreasing convex cost; the logarithmic cost is of this kind, so this gives Conjecture 22 for
+    these orders. For every order p and every nonincreasing cost, equal runs are optimal among the
+    nonconstant words in which two consecutive runs always have total length at least p. The authors
+    of the conjecture proved it for p ≤ 5, and it remains open for general p. The finite orders are
+    checked by the Lean kernel from explicit certificates, without native_decide. The development
+    uses Lean core only, without Mathlib.
   authors:
-    - "Christian Rolando"
-  responsible_maintainers:
-    - "Christian Rolando"
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
+
 classification:
   arxiv: ["math.CO", "cs.IT"]
-  msc2020: ["94A17", "05C38"]
+  msc2020: ["94A17", "05C38", "68R15"]
+
 sources:
   - title: "Equal runs and the min-entropy of balanced negative binary autoregressive sources"
     authors: ["Christian Rolando"]
+    id: "https://doi.org/10.5281/zenodo.25510756"
     type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25510756"
     relationship: "formalizes"
-    note: "Companion manuscript, version 1. Only the local threshold inequality in Theorem 1 and the hinge decomposition in Theorem 2 are formalized."
+    note: >-
+      Companion preprint, version 1, not peer reviewed. `equal_runs_optimal` formalizes its Theorem 1.
+      `equal_runs_optimal_of_le_14` formalizes its Theorem 2 for the orders 6 to 14 and also covers
+      the orders 2 to 5. The orders 15 to 25 of Theorem 2 are not formalized. The preprint
+      describes an earlier state of this repository, with two auxiliary lemmas only.
     license: "CC-BY-4.0"
+    author_endorsement: "endorsed"
   - title: "On the Min-Entropy Asymptotics of Binary Context Graphs"
     authors: ["Javier Blanco-Romero", "Florina Almenares Mendoza"]
     id: "arXiv:2612.24304v1"
     type: "paper"
     location: "https://arxiv.org/abs/2612.24304v1"
     relationship: "background"
-    note: "Conjecture 22 motivates these lemmas."
+    note: >-
+      States Conjecture 22, proves it for p ≤ 5 and reports floating-point checks for three values
+      of α up to order 24.
     author_endorsement: "not-contacted"
+
 status:
-  scope: "Two auxiliary lemmas only. Intentional statement holes in Challenge only."
+  scope: >-
+    Complete for the two compared theorems. The Solution contains no sorry and uses only the axioms
+    propext, Classical.choice and Quot.sound. The sorries in Challenge.lean are the deliberate
+    holes of the statement file.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+
 automation:
   methods:
     - method: "agent"
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Within a project directed by the author, Claude wrote the Lean code of both theorems, the
+        generator of the certificates and the metadata.
+    - method: "agent"
       models: ["GPT-6 (OpenAI)"]
       framework: "Codex"
-      tool_setup: "Codex wrote and checked the Lean proofs. Claude suggested the exchange approach after Antigravity's computational work."
-  notes: "The author chose the project and controls release."
+      tool_setup: >-
+        Codex developed the informal threshold argument behind the first theorem and drafted the
+        companion preprint.
+    - method: "agent"
+      models: ["Gemini 4 Neon (Google)"]
+      framework: "Antigravity"
+      tool_setup: "Generated the inequalities for the orders 6 to 25 used by the preprint."
+  notes: >-
+    The author directed the research and takes responsibility for its content. He worked through each
+    step of the informal proof of Theorem 1 with guidance from Claude. The correctness of the formal
+    proofs rests on the Lean kernel.
+
 fidelity:
-  divergences: "The additive hypotheses are explicit. The bridge to binary words and the computational result are informal."
+  divergences: >-
+    Conjecture 22 concerns the cost -log₂((1-α)/2 + αm/p). The Lean statements take any nonincreasing
+    cost, convex in the second theorem, with values in a linearly ordered field. That the logarithmic
+    cost is nonincreasing and convex, and that the min-entropy rate is the minimum over periodic
+    words, are proved in the papers and not formalized. Means over a period are compared after
+    multiplication by the two lengths. The optimal length R is chosen before the word, so it
+    depends only on p and on the cost. The word y is indexed by all integers and has period n, not
+    necessarily the smallest one.
+
 review:
   status: "agent-reviewed"
-  reviewers: ["Codex (GPT-6)"]
-  notes: "AI review of supporting arguments only. No human peer review claimed."
+  reviewers:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "GPT-6.2 Sol (OpenAI)"
+  notes: >-
+    GPT-6.2 Sol commented on a draft of the preprint, not on this Lean code. Claude reviewed the
+    preprint and compared the Lean statements with it. No independent human expert has reviewed the
+    work.
+
 alignment:
   namespace: "C22"
   statements:
-    - {source: "README, Hinge decomposition", lean: "C22.decomposition", module: "Challenge", status: "proved"}
-    - {source: "README, Threshold inequality", lean: "C22.threshold", module: "Challenge", status: "proved"}
+    - source: "Preprint, Theorem 1"
+      lean: "C22.equal_runs_optimal"
+      module: "Challenge"
+      status: "proved"
+    - source: "Preprint, Theorem 2 (orders 6 to 14), and the same statement for the orders 2 to 5"
+      lean: "C22.equal_runs_optimal_of_le_14"
+      module: "Challenge"
+      status: "proved"
