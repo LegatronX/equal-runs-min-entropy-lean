@@ -14,13 +14,15 @@ attained by a word made of two alternating runs of equal length `R`, with `p/2 <
 smallest mean is the min-entropy rate of their autoregressive source of order `p`.
 
 That cost is nonincreasing and convex in `m`. The statements below hold for all costs of these
-kinds, with values in any linearly ordered field.
+kinds, with values in any linearly ordered field. That the logarithmic cost is of this kind, and
+the link between the min-entropy rate and periodic words, are not formalized here.
 
 * `equal_runs_optimal`: every order `p` and every nonincreasing cost, for the nonconstant words in
   which two consecutive runs always have total length at least `p`.
 * `equal_runs_optimal_of_le_14`: every periodic word, for the orders `2 ≤ p ≤ 14` and every
   nonincreasing convex cost. With the logarithmic cost this is Conjecture 22 for these orders. The
-  authors of the conjecture proved it for `p ≤ 5`. It remains open for general `p`.
+  authors of the conjecture proved it for `p ≤ 5`, with Lean proofs for `p = 3, 4, 5`. It remains
+  open for general `p`.
 
 In both statements the length `R` depends only on `p` and `c`. To avoid divisions, the
 comparison of the means `cost c (equalRuns R) p (2*R) / (2*R) ≤ cost c y p n / n` is multiplied by

@@ -13,9 +13,9 @@ Take a periodic binary word. At each position count the disagreements with the p
 | Every order `p`, every nonincreasing cost, nonconstant words in which two consecutive runs always have total length at least `p` | `equal_runs_optimal` |
 | Orders `2 ≤ p ≤ 14`, every nonincreasing convex cost, all periodic words | `equal_runs_optimal_of_le_14` |
 
-The costs take values in any linearly ordered field. The second theorem gives Conjecture 22 for these orders once the logarithmic cost is known to be nonincreasing and convex. That elementary fact and the passage from the min-entropy rate to periodic words are in the papers, not in Lean.
+The costs take values in any linearly ordered field. The second theorem gives Conjecture 22 for these orders once the logarithmic cost is known to be nonincreasing and convex. That elementary fact is not formalized here. Neither is the passage from the min-entropy rate to periodic words, which the authors of the conjecture formalized with Mathlib in [their own repository](https://github.com/perlab-uc3m/binary-context-min-entropy).
 
-The authors of the conjecture proved it for `p ≤ 5`. The paper checks the orders 6 to 25 with programs outside Lean; the orders 15 to 25 are not covered here. The conjecture remains open for general `p`.
+The authors proved the conjecture for `p ≤ 5`, with Lean proofs for `p = 3, 4, 5`. The paper checks the orders 6 to 25 with programs outside Lean; the orders 15 to 25 are not covered here. The conjecture remains open for general `p`.
 
 ## Files
 

@@ -13,7 +13,7 @@ project:
     nonincreasing convex cost; the logarithmic cost is of this kind, so this gives Conjecture 22 for
     these orders. For every order p and every nonincreasing cost, equal runs are optimal among the
     nonconstant words in which two consecutive runs always have total length at least p. The authors
-    of the conjecture proved it for p ≤ 5, and it remains open for general p. The finite orders are
+    of the conjecture proved it for p ≤ 5, with Lean proofs for p = 3, 4, 5, and it remains open for general p. The finite orders are
     checked by the Lean kernel from explicit certificates, without native_decide. The development
     uses Lean core only, without Mathlib.
   authors:
@@ -54,6 +54,17 @@ sources:
       States Conjecture 22, proves it for p ≤ 5 and reports floating-point checks for three values
       of α up to order 24.
     author_endorsement: "not-contacted"
+  - title: "binary-context-min-entropy (Lean proofs and numerical checks)"
+    authors: ["Javier Blanco-Romero", "Florina Almenares Mendoza"]
+    id: "https://github.com/perlab-uc3m/binary-context-min-entropy"
+    type: "other"
+    location: "https://github.com/perlab-uc3m/binary-context-min-entropy"
+    relationship: "background"
+    note: >-
+      Lean development of the authors of the conjecture, with Mathlib. It contains the reduction of
+      the min-entropy rate to periodic words and the logarithmic cost at the orders 3, 4 and 5. Its
+      map lists Conjecture 22 as not formalized. No code was taken from it.
+    author_endorsement: "not-contacted"
 
 status:
   scope: >-
@@ -91,8 +102,9 @@ fidelity:
   divergences: >-
     Conjecture 22 concerns the cost -log₂((1-α)/2 + αm/p). The Lean statements take any nonincreasing
     cost, convex in the second theorem, with values in a linearly ordered field. That the logarithmic
-    cost is nonincreasing and convex, and that the min-entropy rate is the minimum over periodic
-    words, are proved in the papers and not formalized. Means over a period are compared after
+    cost is nonincreasing and convex is not formalized here. Neither is the fact that the min-entropy
+    rate is the minimum over periodic words, which is Theorem 4 of the source of the conjecture and
+    is formalized in its authors' repository. Means over a period are compared after
     multiplication by the two lengths. The optimal length R is chosen before the word, so it
     depends only on p and on the cost. The word y is indexed by all integers and has period n, not
     necessarily the smallest one.
