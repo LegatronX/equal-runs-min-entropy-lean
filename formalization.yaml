@@ -14,7 +14,7 @@ project:
     these orders. For every order p and every nonincreasing cost, equal runs are optimal among the
     nonconstant words in which two consecutive runs always have total length at least p. The authors
     of the conjecture proved it for p ≤ 5, with Lean proofs for p = 3, 4, 5,
-    and it remains open for general p. The finite orders are checked by the Lean kernel from explicit certificates, without native_decide. The development
+    and James Ide later posted a proof for all p (doi:10.5281/zenodo.25547838). The finite orders are checked by the Lean kernel from explicit certificates, without native_decide. The development
     uses Lean core only, without Mathlib.
   authors:
     - name: "Christian Rolando"
@@ -64,6 +64,12 @@ related_formalizations:
       words and treats the logarithmic cost at the orders 3, 4 and 5. Its map lists Conjecture 22 as
       not formalized. The present project proves statements for periodic words only, does not
       formalize that reduction, and uses none of its code.
+  - id: "https://github.com/expo/equal-runs"
+    relationship: "independent"
+    note: >-
+      Lean development accompanying James Ide's preprint of 23 December 2026. Its main theorem holds for
+      every nonincreasing cost at every order and implies both theorems of the present project,
+      which uses none of its code.
 
 status:
   scope: >-

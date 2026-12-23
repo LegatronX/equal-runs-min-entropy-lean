@@ -2,7 +2,9 @@
 
 Author: **Christian Rolando** (Independent researcher, France, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
 
-Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25510755](https://doi.org/10.5281/zenodo.25510755).
+Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25510755](https://doi.org/10.5281/zenodo.25510755) (this DOI always leads to the latest version).
+
+Palomar registry entry: [PALOMAR-2026-12-23-000104](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000104&version=1), registered at commit [`2314017`](https://github.com/LegatronX/equal-runs-min-entropy-lean/tree/2314017ec1f6652ae97091f239401e890baffeaf). Its review of the statements is automated and is not peer review.
 
 ## What is proved
 
@@ -15,7 +17,9 @@ Take a periodic binary word. At each position count the disagreements with the p
 
 The costs take values in any linearly ordered field. The second theorem gives Conjecture 22 for these orders once the logarithmic cost is known to be nonincreasing and convex. That elementary fact is not formalized here. Neither is the passage from the min-entropy rate to periodic words, which the authors of the conjecture formalized with Mathlib in [their own repository](https://github.com/perlab-uc3m/binary-context-min-entropy).
 
-The authors proved the conjecture for `p ≤ 5`, with Lean proofs for `p = 3, 4, 5`. The paper checks the orders 6 to 25 with programs outside Lean; the orders 15 to 25 are not covered here. The conjecture remains open for general `p`.
+The authors proved the conjecture for `p ≤ 5`, with Lean proofs for `p = 3, 4, 5`. The paper checks the orders 6 to 25 with programs outside Lean; the orders 15 to 25 are not covered here.
+
+**Later work.** On 23 December 2026, after version 1 of the paper (22 December), James Ide posted [a proof for every nonincreasing cost at every order](https://doi.org/10.5281/zenodo.25547838), with [Lean code](https://github.com/expo/equal-runs). That theorem implies both theorems above and settles Conjecture 22 for all `p`. The proofs in this repository do not use it. The comment in `Challenge.lean` and the abstract of the registry entry, which say that the conjecture is open for general `p`, predate that posting.
 
 ## Files
 
